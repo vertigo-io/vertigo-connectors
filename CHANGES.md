@@ -6,7 +6,7 @@ Running 5.0.0
 more to come :)
 
 
-Running 4.5.1-SNAPSHOT - 2027-XX-XX
+Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
 * [ElasticSearch] Fix typos in the messages of the connectors (URL)
 
