@@ -8,6 +8,8 @@ more to come :)
 
 Running 4.5.1-SNAPSHOT - 2027-XX-XX
 ----------------------
+* [ElasticSearch] Fix typos in the messages of the connectors (URL)
+
 more to come :)
 
 
