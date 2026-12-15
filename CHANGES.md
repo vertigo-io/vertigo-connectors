@@ -9,6 +9,14 @@ more to come :)
 Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
 * [ElasticSearch] Fix typos in the messages of the connectors (URL)
+* Update libs
+  - jackson-datatype-jsr310 2.23.0 -> 2.23.1
+  - jsch 2.28.8 -> 2.28.9
+  - mongodb-driver-sync 5.15.0 -> 5.17.0
+  - neo4j / neo4j-bolt 5.26.34 -> 5.26.35
+  - neo4j-java-driver 5.28.15 -> 5.28.16
+  - oauth2-oidc-sdk 11.39 -> 11.39.1
+  - opensaml-saml-impl 5.2.3 -> 5.3.0
 
 more to come :)
 
