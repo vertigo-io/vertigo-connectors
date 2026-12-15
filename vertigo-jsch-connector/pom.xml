@@ -18,7 +18,7 @@
 			<dependency>
 				<groupId>com.github.mwiede</groupId>
 				<artifactId>jsch</artifactId>
-				<version>2.28.8</version>
+				<version>2.28.9</version>
 			</dependency>
 			<!-- keep the BC version homogeneous with vertigo-saml2-connector (bcprov, bcpkix)
 				and vertigo-keycloak-connector (bcprov) -->
