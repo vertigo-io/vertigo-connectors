@@ -8,6 +8,8 @@ more to come :)
 
 Running 4.6.0-SNAPSHOT - 2027-XX-XX
 ----------------------
+[Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
+
 * [ElasticSearch] Fix typos in the messages of the connectors (URL)
 * [OIDC] The response uri given to `OIDCClient` must be absolute (clear error instead of a NullPointerException of oauth2-oidc-sdk 11.39+)
 * Update libs
