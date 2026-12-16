@@ -14,7 +14,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
   - jsch 2.28.8 -> 2.28.9
   - mongodb-driver-sync 5.15.0 -> 5.17.0
   - neo4j / neo4j-bolt 5.26.34 -> 5.26.35
-  - neo4j-java-driver 5.28.15 -> 5.28.16
+  - **neo4j-java-driver 5.28.15 -> 6.5.0 (the `Driver` given by `Neo4JConnector` : `Session.readTransaction` / `writeTransaction` are removed, replaced by `executeRead` / `executeWrite`)**
   - oauth2-oidc-sdk 11.39 -> 11.39.1
   - opensaml-saml-impl 5.2.3 -> 5.3.0
 

@@ -17,9 +17,12 @@
  */
 package io.vertigo.connectors.neo4j;
 
+import java.util.List;
+
 import javax.inject.Inject;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.neo4j.driver.Result;
@@ -55,24 +58,21 @@ public class EmbeddedNeo4JConnectorTest {
 	@Test
 	public void testConnection() {
 		try (Session session = neo4jConnector.getClient().session()) {
-			final String greeting = session.writeTransaction(tx -> {
+			final String greeting = session.executeWrite(tx -> {
 				final Result result = tx.run("CREATE (a:Greeting) " +
 						"SET a.message = $message " +
-						"RETURN a.message + ', from node ' + id(a)",
+						"RETURN a.message + ', from a node'",
 						Values.parameters("message", "hello"));
 				return result.single().get(0).asString();
 			});
-			System.out.println(greeting);
+			Assertions.assertEquals("hello, from a node", greeting);
 		}
 
 		try (final Session session = neo4jConnector.getClient().session()) {
-			session.writeTransaction(tx -> {
-				final Result result = tx.run("MATCH (a:Greeting) " +
-						"RETURN a.message");
-				result.list().forEach(record -> System.out.println(record));
-				return null;
-			});
-
+			final List<String> messages = session.executeRead(tx -> tx.run("MATCH (a:Greeting) " +
+					"RETURN a.message")
+					.list(messageRecord -> messageRecord.get(0).asString()));
+			Assertions.assertTrue(messages.contains("hello"), "the node created is read");
 		}
 	}
 
