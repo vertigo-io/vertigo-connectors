@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>io.vertigo</groupId>
 		<artifactId>vertigo-connectors</artifactId>
-		<version>4.5.0</version>
+		<version>4.6.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>vertigo-influxdb-connector</artifactId>
@@ -17,7 +17,23 @@
 			<dependency>
 				<groupId>com.influxdb</groupId>
 				<artifactId>influxdb-client-java</artifactId>
-				<version>7.5.0</version>
+				<version>8.0.0</version>
+				<exclusions>
+					<exclusion><!-- OkHttp 4 : replaced by OkHttp 5, the one of vertigo-s3-connector (minio), to have one OkHttp in a project using both connectors -->
+						<groupId>com.squareup.okhttp3</groupId>
+						<artifactId>okhttp</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+			<dependency>
+				<groupId>com.squareup.okhttp3</groupId>
+				<artifactId>okhttp-jvm</artifactId>
+				<version>5.5.1</version> <!-- OkHttp 5 is multiplatform : the classes (Java 8 bytecode) are in okhttp-jvm ; it keeps the okhttp3 API used by influxdb-client-java and retrofit -->
+			</dependency>
+			<dependency>
+				<groupId>com.squareup.okhttp3</groupId>
+				<artifactId>logging-interceptor</artifactId>
+				<version>5.5.1</version> <!-- same version as okhttp-jvm -->
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -27,6 +43,14 @@
 		<dependency>
 			<groupId>com.influxdb</groupId>
 			<artifactId>influxdb-client-java</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.squareup.okhttp3</groupId>
+			<artifactId>okhttp-jvm</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.squareup.okhttp3</groupId>
+			<artifactId>logging-interceptor</artifactId>
 		</dependency>
 	</dependencies>
 

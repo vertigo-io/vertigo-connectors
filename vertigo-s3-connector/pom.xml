@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>io.vertigo</groupId>
 		<artifactId>vertigo-connectors</artifactId>
-		<version>4.5.0</version>
+		<version>4.6.0-SNAPSHOT</version>
 	</parent>
 
 	<artifactId>vertigo-s3-connector</artifactId>
@@ -18,7 +18,12 @@
 			<dependency>
 				<groupId>io.minio</groupId>
 				<artifactId>minio</artifactId>
-				<version>8.5.17</version> <!-- 8.6.0+ pulls OkHttp 5.x (Kotlin, JDK21+) incompatible with okhttp3 imports -->
+				<version>8.6.0</version>
+			</dependency>
+			<dependency>
+				<groupId>com.squareup.okhttp3</groupId>
+				<artifactId>okhttp-jvm</artifactId>
+				<version>5.5.1</version> <!-- OkHttp 5 is multiplatform : the jar of okhttp (brought by minio) is empty for Maven, the classes (Java 8 bytecode) are in okhttp-jvm -->
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -28,6 +33,10 @@
 		<dependency>
 			<groupId>io.minio</groupId>
 			<artifactId>minio</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.squareup.okhttp3</groupId>
+			<artifactId>okhttp-jvm</artifactId><!-- S3Connector builds the OkHttpClient of minio -->
 		</dependency>
 	</dependencies>
 

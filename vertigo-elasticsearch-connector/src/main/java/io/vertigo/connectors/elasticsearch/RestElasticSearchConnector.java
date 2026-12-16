@@ -90,9 +90,9 @@ public class RestElasticSearchConnector implements Connector<ElasticsearchClient
 			@ParamValue("trustStorePassword") final Optional<String> trustStorePasswordOpt) {
 		Assertion.check()
 				.isNotBlank(serversNamesStr,
-						"Il faut définir les urls des serveurs ElasticSearch (ex : host1:3889,host2:3889). Séparateur : ','")
+						"Il faut définir les URL des serveurs ElasticSearch (ex : host1:3889,host2:3889). Séparateur : ','")
 				.isFalse(serversNamesStr.contains(";"),
-						"Il faut définir les urls des serveurs ElasticSearch (ex : host1:3889,host2:3889). Séparateur : ','")
+						"Il faut définir les URL des serveurs ElasticSearch (ex : host1:3889,host2:3889). Séparateur : ','")
 				.when(basicUserOpt.isPresent(), () -> Assertion.check()
 						.isTrue(basicUserOpt.isPresent() && basicPasswordOpt.isPresent(),
 								"When username is enabled, you must set username and password"))

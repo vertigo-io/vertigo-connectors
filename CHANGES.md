@@ -6,6 +6,26 @@ Running 5.0.0
 more to come :)
 
 
+Running 4.6.0-SNAPSHOT - 2027-XX-XX
+----------------------
+[Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
+
+* [ElasticSearch] Fix typos in the messages of the connectors (URL)
+* [OIDC] The response uri given to `OIDCClient` must be absolute (clear error instead of a NullPointerException of oauth2-oidc-sdk 11.39+)
+* Update libs
+  - influxdb-client-java 7.5.0 -> 8.0.0, with OkHttp 5 as vertigo-s3-connector : `okhttp-jvm` and `logging-interceptor` 5.5.1 are dependencies of vertigo-influxdb-connector, the OkHttp 4 of influxdb-client-java is excluded (a project using both connectors has one OkHttp)
+  - jackson-datatype-jsr310 2.23.0 -> 2.23.1
+  - jsch 2.28.8 -> 2.28.9
+  - minio 8.5.17 -> 8.6.0 (CVE-2025-59952), with OkHttp 5 : `okhttp-jvm` 5.5.1 is a dependency of vertigo-s3-connector (the jar of `okhttp` 5 is empty for Maven, its classes are in `okhttp-jvm`)
+  - mongodb-driver-sync 5.15.0 -> 5.17.0
+  - neo4j / neo4j-bolt 5.26.34 -> 5.26.35
+  - **neo4j-java-driver 5.28.15 -> 6.5.0 (the `Driver` given by `Neo4JConnector` : `Session.readTransaction` / `writeTransaction` are removed, replaced by `executeRead` / `executeWrite`)**
+  - oauth2-oidc-sdk 11.39 -> 11.39.1
+  - opensaml-saml-impl 5.2.3 -> 5.3.0
+
+more to come :)
+
+
 Release 4.5.0 - 2026/11/24
 ----------------------
 [Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-441-to-450)
