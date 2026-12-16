@@ -12,6 +12,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 * Update libs
   - jackson-datatype-jsr310 2.23.0 -> 2.23.1
   - jsch 2.28.8 -> 2.28.9
+  - minio 8.5.17 -> 8.6.0 (CVE-2025-59952), with OkHttp 5 : `okhttp-jvm` 5.5.1 is a dependency of vertigo-s3-connector (the jar of `okhttp` 5 is empty for Maven, its classes are in `okhttp-jvm`)
   - mongodb-driver-sync 5.15.0 -> 5.17.0
   - neo4j / neo4j-bolt 5.26.34 -> 5.26.35
   - **neo4j-java-driver 5.28.15 -> 6.5.0 (the `Driver` given by `Neo4JConnector` : `Session.readTransaction` / `writeTransaction` are removed, replaced by `executeRead` / `executeWrite`)**
