@@ -80,6 +80,7 @@ import com.nimbusds.openid.connect.sdk.token.OIDCTokens;
 import com.nimbusds.openid.connect.sdk.validators.IDTokenValidator;
 
 import io.vertigo.connectors.oidc.state.IOIDCStateStorage;
+import io.vertigo.core.lang.Assertion;
 import io.vertigo.core.lang.VSystemException;
 import io.vertigo.core.lang.WrappedException;
 import io.vertigo.core.node.Node;
@@ -324,7 +325,7 @@ public class OIDCClient implements IOIDCClient {
 	/**
 	 * Get OIDC tokens from the SSO response.
 	 *
-	 * @param responseUri the current URI, with OIDC parameters (state and code)
+	 * @param responseUri the current URI, absolute, with OIDC parameters (state and code)
 	 * @param callbackUri the callback URI provided when sending user to SSO login page
 	 * @param oidcStateStorage the storage to retrieve the state and nonce
 	 * @return OIDC tokens (with ID token and Access token).
@@ -347,6 +348,8 @@ public class OIDCClient implements IOIDCClient {
 	}
 
 	private static AuthorizationSuccessResponse parseResponseUri(final URI responseUri) {
+		Assertion.check().isTrue(responseUri.isAbsolute(), "The OIDC response uri must be absolute : {0}", responseUri);
+		//---
 		final AuthenticationResponse authResponse;
 		try {
 			authResponse = AuthenticationResponseParser.parse(responseUri);
@@ -411,7 +414,7 @@ public class OIDCClient implements IOIDCClient {
 	/**
 	 * Retrieves the additional infos provided with according getLoginUrl method.
 	 *
-	 * @param responseUri the current URI, with OIDC parameters (state and code)
+	 * @param responseUri the current URI, absolute, with OIDC parameters (state and code)
 	 * @param session the current HTTP session
 	 * @return the additional infos corresponding to those provided at login time
 	 */

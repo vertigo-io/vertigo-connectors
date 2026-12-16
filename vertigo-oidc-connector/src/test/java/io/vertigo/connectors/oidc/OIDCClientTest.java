@@ -19,7 +19,9 @@ package io.vertigo.connectors.oidc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.lang.reflect.Proxy;
 import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -33,6 +35,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import io.vertigo.connectors.oidc.state.IOIDCStateStorage;
 import io.vertigo.core.lang.VSystemException;
 import io.vertigo.core.node.AutoCloseableNode;
 import io.vertigo.core.node.config.BootConfig;
@@ -83,6 +86,17 @@ class OIDCClientTest {
 		//dontFailAtStartup : the provider can't be reached at startup, the login is temporarily disabled
 		final var client = new OIDCClient(parameters(UNREACHABLE_ISSUER, Optional.empty(), true));
 		assertThrows(VSystemException.class, () -> client.getLogoutUrl(Optional.empty(), Optional.empty(), Optional.empty()));
+	}
+
+	@Test
+	void testResponseUriMustBeAbsolute() throws Exception {
+		//the response of the OIDC provider is read from an absolute uri : a relative one fails clearly
+		final var client = new OIDCClient(parameters(ISSUER, Optional.of(metadataFile()), false));
+		final IOIDCStateStorage stateStorage = (IOIDCStateStorage) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] { IOIDCStateStorage.class },
+				(proxy, method, args) -> null);
+		final var error = assertThrows(IllegalStateException.class,
+				() -> client.retrieveAdditionalInfos(URI.create("/OIDC/callback?code=abc&state=xyz"), stateStorage));
+		assertTrue(error.getMessage().contains("must be absolute"), error.getMessage());
 	}
 
 	private static OIDCParameters parameters(final String oidcUrl, final Optional<URL> metadataFile, final boolean dontFailAtStartup) {

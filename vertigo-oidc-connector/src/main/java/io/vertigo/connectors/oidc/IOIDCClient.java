@@ -49,7 +49,7 @@ public interface IOIDCClient {
 	/**
 	 * Get OIDC tokens from the SSO response.
 	 *
-	 * @param responseUri the current URI, with OIDC parameters (state and code)
+	 * @param responseUri the current URI, absolute, with OIDC parameters (state and code)
 	 * @param callbackUri the callback URI provided when sending user to SSO login page
 	 * @param oidcStateStorage the storage to retrieve the state and nonce
 	 * @return OIDC tokens (with ID token and Access token)
@@ -59,7 +59,7 @@ public interface IOIDCClient {
 	/**
 	 * Retrieves the additional infos provided with the matching getLoginUrl call.
 	 *
-	 * @param responseUri the current URI, with OIDC parameters (state and code)
+	 * @param responseUri the current URI, absolute, with OIDC parameters (state and code)
 	 * @param oidcStateStorage the storage to retrieve the state
 	 * @return the additional infos corresponding to those provided at login time
 	 */
