@@ -149,7 +149,7 @@ public class RestHighLevelElasticSearchConnector implements Connector<RestHighLe
 		try {
 			client.close();
 		} catch (final IOException e) {
-			WrappedException.wrap(e);
+			throw WrappedException.wrap(e, "Error at ElasticSearch client stop");
 		}
 	}
 

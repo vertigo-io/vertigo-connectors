@@ -18,6 +18,7 @@
 package io.vertigo.connectors.oidc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -97,6 +98,7 @@ class OIDCClientTest {
 		final var error = assertThrows(IllegalStateException.class,
 				() -> client.retrieveAdditionalInfos(URI.create("/OIDC/callback?code=abc&state=xyz"), stateStorage));
 		assertTrue(error.getMessage().contains("must be absolute"), error.getMessage());
+		assertFalse(error.getMessage().contains("abc"), error.getMessage()); //the authorization code is not in the message
 	}
 
 	private static OIDCParameters parameters(final String oidcUrl, final Optional<URL> metadataFile, final boolean dontFailAtStartup) {

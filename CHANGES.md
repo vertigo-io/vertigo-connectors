@@ -12,6 +12,7 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
 
 * [ElasticSearch] Fix typos in the messages of the connectors (URL)
 * [OIDC] The response uri given to `OIDCClient` must be absolute (clear error instead of a NullPointerException of oauth2-oidc-sdk 11.39+)
+* [ElasticSearch] An error closing the client of the REST connectors at stop is reported (it was lost)
 * Update libs
   - influxdb-client-java 7.5.0 -> 8.0.0, with OkHttp 5 as vertigo-s3-connector : `okhttp-jvm` and `logging-interceptor` 5.5.1 are dependencies of vertigo-influxdb-connector, the OkHttp 4 of influxdb-client-java is excluded (a project using both connectors has one OkHttp)
   - jackson-datatype-jsr310 2.23.0 -> 2.23.1

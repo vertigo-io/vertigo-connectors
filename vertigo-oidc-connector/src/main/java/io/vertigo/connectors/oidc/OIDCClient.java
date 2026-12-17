@@ -348,7 +348,7 @@ public class OIDCClient implements IOIDCClient {
 	}
 
 	private static AuthorizationSuccessResponse parseResponseUri(final URI responseUri) {
-		Assertion.check().isTrue(responseUri.isAbsolute(), "The OIDC response uri must be absolute : {0}", responseUri);
+		Assertion.check().isTrue(responseUri.isAbsolute(), "The OIDC response uri must be absolute : {0}", responseUri.getPath()); //not its query, holding the authorization code
 		//---
 		final AuthenticationResponse authResponse;
 		try {
