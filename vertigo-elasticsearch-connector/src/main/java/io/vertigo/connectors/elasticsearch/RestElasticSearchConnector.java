@@ -144,7 +144,7 @@ public class RestElasticSearchConnector implements Connector<ElasticsearchClient
 		try {
 			client.close();
 		} catch (final IOException e) {
-			WrappedException.wrap(e);
+			throw WrappedException.wrap(e, "Error at ElasticSearch client stop");
 		}
 	}
 
