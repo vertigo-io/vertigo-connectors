@@ -6,7 +6,7 @@ Running 5.0.0
 more to come :)
 
 
-Running 4.6.0-SNAPSHOT - 2027-XX-XX
+Release 4.6.0 - 2026/12/18
 ----------------------
 [Migration help](https://github.com/vertigo-io/vertigo/wiki/Vertigo-Migration-Guide#from-450-to-460)
 
@@ -23,8 +23,6 @@ Running 4.6.0-SNAPSHOT - 2027-XX-XX
   - **neo4j-java-driver 5.28.15 -> 6.5.0 (the `Driver` given by `Neo4JConnector` : `Session.readTransaction` / `writeTransaction` are removed, replaced by `executeRead` / `executeWrite`)**
   - oauth2-oidc-sdk 11.39 -> 11.39.1
   - opensaml-saml-impl 5.2.3 -> 5.3.0
-
-more to come :)
 
 
 Release 4.5.0 - 2026/11/24
