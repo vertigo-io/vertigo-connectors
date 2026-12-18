@@ -95,8 +95,8 @@ class OIDCClientTest {
 		final var client = new OIDCClient(parameters(ISSUER, Optional.of(metadataFile()), false));
 		final IOIDCStateStorage stateStorage = (IOIDCStateStorage) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[] { IOIDCStateStorage.class },
 				(proxy, method, args) -> null);
-		final var error = assertThrows(IllegalStateException.class,
-				() -> client.retrieveAdditionalInfos(URI.create("/OIDC/callback?code=abc&state=xyz"), stateStorage));
+		final URI relativeResponseUri = URI.create("/OIDC/callback?code=abc&state=xyz");
+		final var error = assertThrows(IllegalStateException.class, () -> client.retrieveAdditionalInfos(relativeResponseUri, stateStorage));
 		assertTrue(error.getMessage().contains("must be absolute"), error.getMessage());
 		assertFalse(error.getMessage().contains("abc"), error.getMessage()); //the authorization code is not in the message
 	}
