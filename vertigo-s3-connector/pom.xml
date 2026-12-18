@@ -23,7 +23,9 @@
 			<dependency>
 				<groupId>com.squareup.okhttp3</groupId>
 				<artifactId>okhttp-jvm</artifactId>
-				<version>5.5.1</version> <!-- OkHttp 5 is multiplatform : the jar of okhttp (brought by minio) is empty for Maven, the classes (Java 8 bytecode) are in okhttp-jvm -->
+				<!-- OkHttp 5 is multiplatform : the jar of okhttp (brought by minio) is empty for Maven,
+					the classes (Java 8 bytecode) are in okhttp-jvm -->
+				<version>5.5.1</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
